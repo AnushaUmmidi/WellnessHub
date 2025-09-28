@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Chatbot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f7fa;
+    }
+    #chatbox {
+      width: 100%;
+      max-width: 500px;
+      margin: auto;
+      border: 1px solid #ccc;
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      height: 400px;
+      overflow-y: auto;
+    }
+    .user, .bot {
+      margin: 10px 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      max-width: 80%;
+    }
+    .user {
+      background: #0084ff;
+      color: white;
+      align-self: flex-end;
+    }
+    .bot {
+      background: #eee;
+      color: black;
+    }
+    #inputArea {
+      margin-top: 10px;
+      display: flex;
+    }
+    #userInput {
+      flex: 1;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    #sendBtn {
+      padding: 8px 12px;
+      margin-left: 5px;
+      border: none;
+      background: #0084ff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 style="text-align:center;">Simple JavaScript Chatbot</h2>
+  <div id="chatbox"></div>
+
+  <div id="inputArea">
+    <input type="text" id="userInput" placeholder="Type a message..." />
+    <button id="sendBtn">Send</button>
+  </div>
+
+  <script>
+    const chatbox = document.getElementById("chatbox");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    function addMessage(message, sender) {
+      const msg = document.createElement("div");
+      msg.className = sender;
+      msg.textContent = message;
+      chatbox.appendChild(msg);
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    function botReply(input) {
+      input = input.toLowerCase();
+      if (input.includes("hello") || input.includes("hi")) {
+        return "Hello! How can I help you today?";
+      } else if (input.includes("help")) {
+        return "Sure! You can ask me about your project, studies, or anything simple.";
+      } else if (input.includes("bye")) {
+        return "Goodbye! Have a nice day 😊";
+      } else {
+        return "Sorry, I didn't understand that. Can you rephrase?";
+      }
+    }
+
+    sendBtn.addEventListener("click", () => {
+      const text = userInput.value.trim();
+      if (text) {
+        addMessage(text, "user");
+        const reply = botReply(text);
+        setTimeout(() => addMessage(reply, "bot"), 500);
+        userInput.value = "";
+      }
+    });
+
+    userInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        sendBtn.click();
+      }
+    });
+  </script>
+
+</body>
+</html>
+<script>
+const faq = [
+  { q: "I'm feeling sad", a: "I'm sorry you're feeling sad. 💜 Try talking to a friend or journaling your thoughts." },
+  { q: "I feel anxious", a: "Take deep breaths and try grounding exercises. Remember, I'm here to support you." },
+  { q: "suicide", a: "💜 You're not alone. Please reach out to Kiran Helpline: 1800-599-0019." }
+];
+
+function getAnswer(userInput) {
+  userInput = userInput.toLowerCase();
+  for (const item of faq) {
+    if (userInput.includes(item.q.toLowerCase())) {
+      return item.a;
+    }
+  }
+  return "Sorry, I don't understand. 💜 Try another question.";
+}
+</script>
